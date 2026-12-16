@@ -138,12 +138,6 @@
         <div class="crumb" id="crumb">Gorilla sip <i>/</i> Dashboard</div>
       </div>
       <div class="top-right">
-        <div class="date-range" aria-label="Report date range">
-          <label>From<input type="date" id="dateFrom" value="2026-05-01" /></label>
-          <label>To<input type="date" id="dateTo" value="2026-05-31" /></label>
-          <button type="button" id="applyRange">Apply</button>
-        </div>
-        <button type="button" class="export" id="globalExport" title="Export current view">⇩ Export</button>
         <span class="period" id="period">1–31 May 2026 · RWF</span>
         <button type="button" class="avatar" id="userMenuBtn" title="Switch demo user">ME</button>
       </div>
@@ -172,10 +166,17 @@
               <h2>Stock movement</h2>
               <p>Issued units and received units</p>
             </div>
-            <select id="chartRange" aria-label="Stock movement timeframe">
-              <option value="7">Last 7 days</option>
-              <option value="30">Last 30 days</option>
-            </select>
+            <div class="tool-filters">
+              <div class="date-range" aria-label="Report date range">
+                <label>From<input type="date" class="js-date-from" value="2026-05-01" /></label>
+                <label>To<input type="date" class="js-date-to" value="2026-12-16" /></label>
+                <button type="button" class="js-apply-range">Apply</button>
+              </div>
+              <select id="chartRange" aria-label="Stock movement timeframe">
+                <option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option>
+              </select>
+            </div>
           </div>
           <div class="legend">
             <span><i class="received"></i>Received</span>
@@ -186,10 +187,10 @@
 
         <article class="card ai-card">
           <div class="ai-title">
-            <span>✦</span>
+            <span>◔</span>
             <div>
-              <h2>Power BI insights</h2>
-              <p>Live automated trend summary</p>
+              <h2>Stock insights</h2>
+              <p>Recent activity &amp; alerts</p>
             </div>
           </div>
           <div id="dashboardInsights"></div>
@@ -232,6 +233,11 @@
             <input id="inventorySearch" type="search" placeholder="Search name, SKU, category, unit, or status..." />
           </label>
           <div class="tool-filters">
+            <div class="date-range" aria-label="Report date range">
+              <label>From<input type="date" class="js-date-from" value="2026-05-01" /></label>
+              <label>To<input type="date" class="js-date-to" value="2026-12-16" /></label>
+              <button type="button" class="js-apply-range">Apply</button>
+            </div>
             <select id="inventoryCategory" aria-label="Filter by category">
               <option value="all">All categories</option>
             </select>
@@ -241,6 +247,7 @@
             <select id="inventoryStatus" aria-label="Filter by stock status">
               <option value="all">All statuses</option>
               <option value="in">In stock</option>
+              <option value="low-out">Low &amp; out of stock</option>
               <option value="low">Low stock</option>
               <option value="out">Out of stock</option>
             </select>
@@ -302,6 +309,11 @@
             <p>Click a purchase order to view details or receive stock</p>
           </div>
           <div class="tool-filters">
+            <div class="date-range" aria-label="Order date range">
+              <label>From<input type="date" class="js-date-from" value="2026-05-01" /></label>
+              <label>To<input type="date" class="js-date-to" value="2026-12-16" /></label>
+              <button type="button" class="js-apply-range">Apply</button>
+            </div>
             <label class="search-box compact-search">
               <span>⌕</span>
               <input id="orderSearch" type="search" placeholder="Search PO, supplier, or item..." />
@@ -370,6 +382,11 @@
             <p>Every receipt updates inventory quantities in real time</p>
           </div>
           <div class="tool-filters">
+            <div class="date-range" aria-label="Receipt date range">
+              <label>From<input type="date" class="js-date-from" value="2026-05-01" /></label>
+              <label>To<input type="date" class="js-date-to" value="2026-12-16" /></label>
+              <button type="button" class="js-apply-range">Apply</button>
+            </div>
             <label class="search-box compact-search">
               <span>⌕</span>
               <input id="receiptsSearch" type="search" placeholder="Search GRN, PO, or supplier..." />
@@ -417,13 +434,20 @@
             <h2>Usage by department</h2>
             <p>Live distribution across service departments</p>
           </div>
-          <select id="usageDeptFilter" aria-label="Filter department usage">
-            <option value="all">All departments</option>
-            <option value="Bar">Bar</option>
-            <option value="Kitchen">Kitchen</option>
-            <option value="Service">Service</option>
-            <option value="Housekeeping">Housekeeping</option>
-          </select>
+          <div class="tool-filters">
+            <div class="date-range" aria-label="Usage date range">
+              <label>From<input type="date" class="js-date-from" value="2026-05-01" /></label>
+              <label>To<input type="date" class="js-date-to" value="2026-12-16" /></label>
+              <button type="button" class="js-apply-range">Apply</button>
+            </div>
+            <select id="usageDeptFilter" aria-label="Filter department usage">
+              <option value="all">All departments</option>
+              <option value="Bar">Bar</option>
+              <option value="Kitchen">Kitchen</option>
+              <option value="Service">Service</option>
+              <option value="Housekeeping">Housekeeping</option>
+            </select>
+          </div>
         </div>
         <div id="usageBars" class="department-bars"></div>
       </section>
@@ -482,6 +506,11 @@
             <p>Adjustments automatically sync with Inventory, Pivot tables, and Power BI</p>
           </div>
           <div class="tool-filters">
+            <div class="date-range" aria-label="Variance date range">
+              <label>From<input type="date" class="js-date-from" value="2026-05-01" /></label>
+              <label>To<input type="date" class="js-date-to" value="2026-12-16" /></label>
+              <button type="button" class="js-apply-range">Apply</button>
+            </div>
             <label class="search-box compact-search">
               <span>⌕</span>
               <input id="varianceSearch" type="search" placeholder="Search ID, item, or reason..." />
@@ -667,6 +696,11 @@
 
         <article class="pivot-result">
           <div class="pivot-toolbar">
+            <div class="date-range" aria-label="Report date range">
+              <label>From<input type="date" class="js-date-from" value="2026-05-01" /></label>
+              <label>To<input type="date" class="js-date-to" value="2026-12-16" /></label>
+              <button type="button" class="js-apply-range">Apply</button>
+            </div>
             <select id="pivotMeasure" aria-label="Measure preset">
               <option value="custom">Custom selection</option>
               <option value="all">All measures</option>
@@ -702,7 +736,14 @@
           <h2 id="biBannerTitle">Gorilla sip inventory report</h2>
           <p id="biBannerTime">Last refreshed just now · Connected to live workspace</p>
         </div>
-        <button type="button" class="secondary" id="lineageBtn">View data lineage</button>
+        <div class="tool-filters">
+          <div class="date-range" aria-label="Report date range">
+            <label>From<input type="date" class="js-date-from" value="2026-05-01" /></label>
+            <label>To<input type="date" class="js-date-to" value="2026-12-16" /></label>
+            <button type="button" class="js-apply-range">Apply</button>
+          </div>
+          <button type="button" class="secondary" id="lineageBtn">View data lineage</button>
+        </div>
       </section>
 
       <section class="bi-grid">
@@ -792,49 +833,44 @@
     </div>
   </div>
 
-  <!-- SIGN-IN & COMPANY SELECTION OVERLAY -->
+  <!-- SIGN-IN & COMPANY SELECTION SCREEN -->
   <div class="auth-overlay" id="authOverlay">
-    <div class="auth-card">
-      <div class="auth-brand">
-        <span class="logo" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-        </span>
-        <div>
+    <div class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <span class="auth-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </span>
           <b>Stock Manager</b>
-          <small>OPERATIONS &amp; ANALYTICS</small>
         </div>
-      </div>
 
-      <!-- STEP 1: LOGIN -->
-      <div id="authStepLogin">
-        <h1>Sign in</h1>
-        <p class="auth-sub">Sign in to your account, then choose a company to view its stock and analytics.</p>
-        <form id="authForm" class="auth-form">
-          <label>Work email
-            <input type="email" id="authEmail" value="maya@gorillasip.rw" required />
-          </label>
-          <label>Password
-            <input type="password" id="authPassword" value="••••••••" required />
-          </label>
-          <button type="submit" class="primary full-btn">Continue to companies →</button>
-        </form>
-        <div class="quick-users">
-          <small>QUICK DEMO PROFILES</small>
-          <div id="quickUserButtons"></div>
+        <!-- STEP 1: LOGIN -->
+        <div id="authStepLogin">
+          <h1>Welcome back</h1>
+          <p class="auth-sub">Enter your email and password to view your team's stock.</p>
+          <form id="authForm" class="auth-form">
+            <label>Email address
+              <input type="email" id="authEmail" value="maya@gorillasip.rw" placeholder="you@company.com" required />
+            </label>
+            <label>Password
+              <input type="password" id="authPassword" value="••••••••" placeholder="Enter your password" required />
+            </label>
+            <button type="submit" class="primary full-btn">Sign in</button>
+          </form>
         </div>
-      </div>
 
-      <!-- STEP 2: CHOOSE COMPANY -->
-      <div id="authStepCompany" hidden>
-        <div class="auth-step-bar">
-          <span class="auth-user-chip" id="authUserChip">Maya Ellis · Administrator</span>
-          <button type="button" class="text-button" style="padding:0" id="backToLoginBtn">← Sign out</button>
-        </div>
-        <h1>Choose a company</h1>
-        <p class="auth-sub">Select a company workspace to open its live inventory, orders, and reports.</p>
-        <div class="company-picker-list" id="authCompanyList"></div>
-        <div class="auth-company-foot">
-          <button type="button" class="secondary full-btn" id="authCreateCompanyBtn">＋ Create new company</button>
+        <!-- STEP 2: CHOOSE COMPANY -->
+        <div id="authStepCompany" hidden>
+          <div class="auth-step-bar">
+            <span class="auth-user-note" id="authUserChip">Signed in as Maya Ellis</span>
+            <button type="button" class="auth-link-btn" id="backToLoginBtn">Sign out</button>
+          </div>
+          <h1>Choose a company</h1>
+          <p class="auth-sub">Select a location to view its inventory, orders, and reports.</p>
+          <div class="company-picker-list" id="authCompanyList"></div>
+          <div class="auth-company-foot">
+            <button type="button" class="secondary full-btn" id="authCreateCompanyBtn">+ Add a new company</button>
+          </div>
         </div>
       </div>
     </div>

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'stock_mgmt_prototype_v3';
+  const STORAGE_KEY = 'stock_mgmt_prototype_v4';
 
   const PAGE_NAMES = {
     dashboard: 'Dashboard',
@@ -169,7 +169,7 @@
       activeUserEmail: 'maya@gorillasip.rw',
       signedIn: false,
       companySelected: false,
-      dateRange: { from: '2026-05-01', to: '2026-05-31' },
+      dateRange: { from: '2026-05-01', to: todayIso() > '2026-05-31' ? todayIso() : '2026-05-31' },
       companies: [
         {
           id: 'gorilla-sip',
@@ -319,33 +319,108 @@
           inventory: [
             { id: 'KB-001', name: 'Arabica whole beans', category: 'Pantry', unit: 'kg', open: 22, received: 15, issued: 12, variance: 0, unitPrice: 16000, reorderLevel: 8 },
             { id: 'KB-002', name: 'Fresh milk', category: 'Beverages', unit: 'L', open: 40, received: 30, issued: 58, variance: 2, unitPrice: 1400, reorderLevel: 12 },
-            { id: 'KB-003', name: 'Takeaway cups', category: 'Supplies', unit: 'pack', open: 35, received: 10, issued: 18, variance: 0, unitPrice: 4500, reorderLevel: 10 }
+            { id: 'KB-003', name: 'Takeaway cups', category: 'Supplies', unit: 'pack', open: 35, received: 10, issued: 18, variance: 0, unitPrice: 4500, reorderLevel: 10 },
+            { id: 'KB-004', name: 'Croissant butter', category: 'Kitchen', unit: 'kg', open: 18, received: 10, issued: 14, variance: 0, unitPrice: 10500, reorderLevel: 6 },
+            { id: 'KB-005', name: 'Sparkling mineral water', category: 'Beverages', unit: 'bottle', open: 60, received: 24, issued: 38, variance: 1, unitPrice: 1200, reorderLevel: 15 },
+            { id: 'KB-006', name: 'Avocado fresh', category: 'Kitchen', unit: 'pc', open: 45, received: 20, issued: 42, variance: 2, unitPrice: 650, reorderLevel: 12 },
+            { id: 'KB-007', name: 'Sourdough baguettes', category: 'Kitchen', unit: 'pc', open: 24, received: 16, issued: 35, variance: 0, unitPrice: 2800, reorderLevel: 8 },
+            { id: 'KB-008', name: 'Earl Grey tea', category: 'Pantry', unit: 'box', open: 14, received: 6, issued: 8, variance: 0, unitPrice: 6800, reorderLevel: 5 },
+            { id: 'KB-009', name: 'Extra virgin olive oil', category: 'Pantry', unit: 'L', open: 12, received: 8, issued: 6, variance: 0, unitPrice: 12000, reorderLevel: 5 },
+            { id: 'KB-010', name: 'Paper napkins', category: 'Supplies', unit: 'pack', open: 48, received: 20, issued: 28, variance: 0, unitPrice: 2600, reorderLevel: 12 },
+            { id: 'KB-011', name: 'Mango puree', category: 'Beverages', unit: 'L', open: 16, received: 8, issued: 19, variance: 0, unitPrice: 7500, reorderLevel: 6 },
+            { id: 'KB-012', name: 'Cheddar cheese block', category: 'Kitchen', unit: 'kg', open: 10, received: 6, issued: 9, variance: 0, unitPrice: 15000, reorderLevel: 4 },
+            { id: 'KB-013', name: 'Free-range eggs', category: 'Kitchen', unit: 'pack', open: 20, received: 12, issued: 18, variance: 1, unitPrice: 5400, reorderLevel: 6 },
+            { id: 'KB-014', name: 'Cane sugar', category: 'Pantry', unit: 'kg', open: 30, received: 10, issued: 14, variance: 0, unitPrice: 2400, reorderLevel: 10 },
+            { id: 'KB-015', name: 'Espresso cups', category: 'Barware', unit: 'pc', open: 36, received: 0, issued: 4, variance: 2, unitPrice: 5200, reorderLevel: 10 },
+            { id: 'KB-016', name: 'Multi-surface sanitizer', category: 'Housekeeping', unit: 'L', open: 15, received: 5, issued: 9, variance: 0, unitPrice: 6200, reorderLevel: 5 },
+            { id: 'KB-017', name: 'Oat milk barista', category: 'Beverages', unit: 'L', open: 14, received: 6, issued: 17, variance: 0, unitPrice: 4200, reorderLevel: 6 },
+            { id: 'KB-018', name: 'Kraft pastry boxes', category: 'Supplies', unit: 'pack', open: 28, received: 12, issued: 15, variance: 0, unitPrice: 5000, reorderLevel: 8 },
+            { id: 'KB-019', name: 'Grilled chicken breast', category: 'Kitchen', unit: 'kg', open: 25, received: 15, issued: 22, variance: 0, unitPrice: 7800, reorderLevel: 8 },
+            { id: 'KB-020', name: 'Dishwasher detergent', category: 'Housekeeping', unit: 'L', open: 12, received: 0, issued: 9, variance: 0, unitPrice: 14500, reorderLevel: 4 }
           ],
           orders: [
             {
-              id: 'PO-0101',
+              id: 'PO-0104',
               supplier: 'Nyarugenge Dairy',
               orderDate: '2026-05-17',
               expectedDate: '2026-05-19',
               status: 'Awaiting delivery',
-              items: [{ itemId: 'KB-002', itemName: 'Fresh milk', qtyOrdered: 40, qtyReceived: 0, unitCost: 1350 }]
+              items: [
+                { itemId: 'KB-002', itemName: 'Fresh milk', qtyOrdered: 40, qtyReceived: 0, unitCost: 1350 },
+                { itemId: 'KB-004', itemName: 'Croissant butter', qtyOrdered: 12, qtyReceived: 0, unitCost: 10200 }
+              ]
+            },
+            {
+              id: 'PO-0103',
+              supplier: 'Rwanda Beverage Co.',
+              orderDate: '2026-05-16',
+              expectedDate: '2026-05-20',
+              status: 'Confirmed',
+              items: [
+                { itemId: 'KB-017', itemName: 'Oat milk barista', qtyOrdered: 24, qtyReceived: 0, unitCost: 4100 },
+                { itemId: 'KB-011', itemName: 'Mango puree', qtyOrdered: 12, qtyReceived: 0, unitCost: 7200 }
+              ]
+            },
+            {
+              id: 'PO-0102',
+              supplier: 'Hospitality Supply Ltd.',
+              orderDate: '2026-05-14',
+              expectedDate: '2026-05-18',
+              status: 'Partially received',
+              items: [
+                { itemId: 'KB-003', itemName: 'Takeaway cups', qtyOrdered: 20, qtyReceived: 10, unitCost: 4400 }
+              ]
+            },
+            {
+              id: 'PO-0101',
+              supplier: 'Rwanda Roasters',
+              orderDate: '2026-05-10',
+              expectedDate: '2026-05-12',
+              status: 'Received',
+              items: [
+                { itemId: 'KB-001', itemName: 'Arabica whole beans', qtyOrdered: 15, qtyReceived: 15, unitCost: 16000 }
+              ]
             }
           ],
           receipts: [
             {
-              id: 'GRN-0101',
+              id: 'GRN-0103',
+              poId: 'PO-0102',
+              supplier: 'Hospitality Supply Ltd.',
+              receivedDate: '2026-05-17',
+              notes: 'First partial batch of cups',
+              items: [{ itemId: 'KB-003', itemName: 'Takeaway cups', qty: 10, unitCost: 4400 }]
+            },
+            {
+              id: 'GRN-0102',
               poId: 'Direct',
-              supplier: 'Rwanda Roasters',
+              supplier: 'Nyarugenge Fresh Foods',
               receivedDate: '2026-05-16',
+              notes: 'Morning produce delivery',
+              items: [
+                { itemId: 'KB-006', itemName: 'Avocado fresh', qty: 20, unitCost: 650 },
+                { itemId: 'KB-013', itemName: 'Free-range eggs', qty: 12, unitCost: 5400 }
+              ]
+            },
+            {
+              id: 'GRN-0101',
+              poId: 'PO-0101',
+              supplier: 'Rwanda Roasters',
+              receivedDate: '2026-05-12',
               notes: 'Weekly coffee drop',
               items: [{ itemId: 'KB-001', itemName: 'Arabica whole beans', qty: 15, unitCost: 16000 }]
             }
           ],
           usageLogs: [
-            { id: 'USG-101', date: '2026-05-18', department: 'Bar', itemId: 'KB-002', itemName: 'Fresh milk', qty: 24, unitCost: 1400, notes: 'Morning lattes' }
+            { id: 'USG-105', date: '2026-05-18', department: 'Bar', itemId: 'KB-002', itemName: 'Fresh milk', qty: 24, unitCost: 1400, notes: 'Morning lattes' },
+            { id: 'USG-104', date: '2026-05-18', department: 'Kitchen', itemId: 'KB-007', itemName: 'Sourdough baguettes', qty: 18, unitCost: 2800, notes: 'Brunch service' },
+            { id: 'USG-103', date: '2026-05-17', department: 'Bar', itemId: 'KB-011', itemName: 'Mango puree', qty: 10, unitCost: 7500, notes: 'Smoothie bar' },
+            { id: 'USG-102', date: '2026-05-17', department: 'Service', itemId: 'KB-003', itemName: 'Takeaway cups', qty: 12, unitCost: 4500, notes: 'Coffee counter' },
+            { id: 'USG-101', date: '2026-05-16', department: 'Housekeeping', itemId: 'KB-016', itemName: 'Multi-surface sanitizer', qty: 4, unitCost: 6200, notes: 'Closing sanitize' }
           ],
           variances: [
-            { id: 'VAR-101', date: '2026-05-17', itemId: 'KB-002', itemName: 'Fresh milk', qty: 2, reason: 'Expired', department: 'Kitchen', status: 'Open', unitCost: 1400, notes: 'Past best-before date' }
+            { id: 'VAR-102', date: '2026-05-18', itemId: 'KB-015', itemName: 'Espresso cups', qty: 2, reason: 'Breakage', department: 'Bar', status: 'Open', unitCost: 5200, notes: 'Dropped tray at counter' },
+            { id: 'VAR-101', date: '2026-05-17', itemId: 'KB-002', itemName: 'Fresh milk', qty: 2, reason: 'Expired', department: 'Kitchen', status: 'Resolved', unitCost: 1400, notes: 'Past best-before date' }
           ],
           rooms: [
             {
@@ -355,13 +430,36 @@
               type: 'Outdoor',
               tables: [
                 { id: 'P-01', label: 'P-01', seats: 4, status: 'Available' },
-                { id: 'P-02', label: 'P-02', seats: 6, status: 'Occupied' }
+                { id: 'P-02', label: 'P-02', seats: 6, status: 'Occupied' },
+                { id: 'P-03', label: 'P-03', seats: 2, status: 'Available' }
+              ]
+            },
+            {
+              id: 'RM-11',
+              name: 'Main Dining',
+              icon: '◫',
+              type: 'Dining',
+              tables: [
+                { id: 'MD-01', label: 'MD-01', seats: 4, status: 'Occupied' },
+                { id: 'MD-02', label: 'MD-02', seats: 4, status: 'Reserved' },
+                { id: 'MD-03', label: 'MD-03', seats: 6, status: 'Available' }
+              ]
+            },
+            {
+              id: 'RM-12',
+              name: 'Coffee Bar',
+              icon: '▥',
+              type: 'Lounge',
+              tables: [
+                { id: 'CB-01', label: 'Counter 1-4', seats: 4, status: 'Available' },
+                { id: 'CB-02', label: 'Window Booth', seats: 4, status: 'Occupied' }
               ]
             }
           ],
           users: [
             { id: 'USR-10', name: 'Maya Ellis', email: 'maya@gorillasip.rw', role: 'Administrator', status: 'Active', lastActive: 'Now' },
-            { id: 'USR-11', name: 'Jean Paul R.', email: 'jp@kigalibistro.rw', role: 'Manager', status: 'Active', lastActive: 'Today' }
+            { id: 'USR-11', name: 'Jean Paul R.', email: 'jp@kigalibistro.rw', role: 'Manager', status: 'Active', lastActive: 'Today' },
+            { id: 'USR-12', name: 'Claire N.', email: 'claire@kigalibistro.rw', role: 'Stock clerk', status: 'Active', lastActive: 'Yesterday' }
           ],
           movement7: [
             { label: 'Mon', received: 14, issued: 18 },
@@ -499,6 +597,13 @@
     if (from && isoDate < from) return false;
     if (to && isoDate > to) return false;
     return true;
+  }
+
+  function ensureDateVisible(isoDate) {
+    if (!isoDate) return;
+    if (!state.dateRange) state.dateRange = { from: isoDate, to: isoDate };
+    if (state.dateRange.from && isoDate < state.dateRange.from) state.dateRange.from = isoDate;
+    if (state.dateRange.to && isoDate > state.dateRange.to) state.dateRange.to = isoDate;
   }
 
   function notify(message) {
@@ -964,7 +1069,7 @@
               usageLogs: [],
               variances: [],
               rooms: [{ id: 'RM-1', name: 'Main area', icon: '☕', type: 'Dining', tables: [{ id: 'T-1', label: 'T-01', seats: 4, status: 'Available' }] }],
-              users: [{ id: 'USR-1', name: 'Maya Ellis', email: 'maya@gorillasip.rw', role: 'Administrator', status: 'Active', lastActive: 'Now' }],
+              users: [{ ...currentUser(), id: 'USR-1', status: 'Active', lastActive: 'Now' }],
               movement7: [
                 { label: 'Mon', received: 10, issued: 6 },
                 { label: 'Tue', received: 12, issued: 8 },
@@ -992,8 +1097,8 @@
     const co = company();
     const user = currentUser();
     document.getElementById('crumb').innerHTML = `${esc(co.name)} <i>/</i> <strong>${esc(PAGE_NAMES[activePage])}</strong>`;
-    document.getElementById('dateFrom').value = state.dateRange.from;
-    document.getElementById('dateTo').value = state.dateRange.to;
+    document.querySelectorAll('.js-date-from').forEach(el => (el.value = state.dateRange.from));
+    document.querySelectorAll('.js-date-to').forEach(el => (el.value = state.dateRange.to));
     document.getElementById('period').textContent = `${formatDateDisplay(state.dateRange.from)} – ${formatDateDisplay(state.dateRange.to)} · ${co.currency}`;
     document.getElementById('signedInUser').textContent = user.name;
     document.getElementById('signedInRole').textContent = user.role;
@@ -1015,9 +1120,12 @@
     poBadge.textContent = String(openPoCount);
   }
 
-  document.getElementById('applyRange').addEventListener('click', () => {
-    const from = document.getElementById('dateFrom').value;
-    const to = document.getElementById('dateTo').value;
+  document.addEventListener('click', e => {
+    const applyBtn = e.target.closest('.js-apply-range');
+    if (!applyBtn) return;
+    const box = applyBtn.closest('.date-range');
+    const from = box?.querySelector('.js-date-from')?.value;
+    const to = box?.querySelector('.js-date-to')?.value;
     if (!from || !to) {
       notify('Choose both a From and To date.');
       return;
@@ -1027,6 +1135,10 @@
       return;
     }
     state.dateRange = { from, to };
+    paginationState.orders.page = 1;
+    paginationState.receipts.page = 1;
+    paginationState.usage.page = 1;
+    paginationState.variance.page = 1;
     saveState();
     renderAll();
     notify(`Report range applied: ${formatDateDisplay(from)} – ${formatDateDisplay(to)}.`);
@@ -1043,40 +1155,23 @@
     if (!state.signedIn) {
       stepLogin.hidden = false;
       stepCompany.hidden = true;
-      const allUsers = [];
-      const seenEmails = new Set();
-      state.companies.forEach(c => {
-        (c.users || []).forEach(u => {
-          if (!seenEmails.has(u.email.toLowerCase())) {
-            seenEmails.add(u.email.toLowerCase());
-            allUsers.push(u);
-          }
-        });
-      });
-      document.getElementById('quickUserButtons').innerHTML = allUsers
-        .map(
-          u =>
-            `<button type="button" class="mini-btn primary-lite" data-quick-login="${esc(u.email)}">${esc(u.name)} (${esc(u.role)})</button>`
-        )
-        .join('');
     } else {
       stepLogin.hidden = true;
       stepCompany.hidden = false;
       const user = currentUser();
-      document.getElementById('authUserChip').textContent = `${user.name} · ${user.role}`;
+      document.getElementById('authUserChip').textContent = `Signed in as ${user.name}`;
       document.getElementById('authCompanyList').innerHTML = state.companies
-        .map((c, idx) => {
-          const val = (c.inventory || []).reduce((s, i) => s + closingQty(i) * Number(i.unitPrice || 0), 0);
+        .map(c => {
+          const itemCount = (c.inventory || []).length;
           const openPos = (c.orders || []).filter(o => ['Awaiting delivery', 'Confirmed', 'Partially received'].includes(o.status)).length;
-          const cur = c.currency || 'RWF';
-          const formattedVal = val >= 1000000 ? `${cur} ${(val / 1000000).toFixed(2)}M` : `${cur} ${(val / 1000).toFixed(1)}k`;
+          const initial = (c.name || 'C').trim()[0].toUpperCase();
           return `<button type="button" class="company-pick-card" data-pick-company="${esc(c.id)}">
-            <span class="company-pick-num">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="company-pick-avatar">${esc(initial)}</span>
             <span class="company-pick-info">
               <strong>${esc(c.name)}</strong>
-              <small>${(c.inventory || []).length} items · ${formattedVal} stock value · ${openPos} open POs</small>
+              <small>${itemCount} ${itemCount === 1 ? 'item' : 'items'} · ${openPos} open ${openPos === 1 ? 'order' : 'orders'}</small>
             </span>
-            <span class="company-pick-arrow" aria-hidden="true">→</span>
+            <span class="company-pick-open">Open</span>
           </button>`;
         })
         .join('');
@@ -1112,17 +1207,6 @@
     saveState();
     renderAuthOverlay();
     notify(`Welcome, ${currentUser().name}. Choose a company to continue.`);
-  });
-
-  document.getElementById('quickUserButtons').addEventListener('click', e => {
-    const btn = e.target.closest('[data-quick-login]');
-    if (!btn) return;
-    state.activeUserEmail = btn.dataset.quickLogin;
-    state.signedIn = true;
-    state.companySelected = false;
-    saveState();
-    renderAuthOverlay();
-    notify(`Signed in as ${currentUser().name}. Choose a company.`);
   });
 
   document.getElementById('authCompanyList').addEventListener('click', e => {
@@ -1268,7 +1352,7 @@
     `;
 
     document.getElementById('kpiLowStockCard').addEventListener('click', () => {
-      document.getElementById('inventoryStatus').value = 'low';
+      document.getElementById('inventoryStatus').value = 'low-out';
       paginationState.inventory.page = 1;
       openPage('inventory');
     });
@@ -1375,7 +1459,7 @@
       const textHit = !search || searchable.includes(search);
       const catHit = catFilter === 'all' || item.category === catFilter;
       const unitHit = unitFilter === 'all' || item.unit === unitFilter;
-      const stHit = statusFilter === 'all' || st === statusFilter;
+      const stHit = statusFilter === 'all' || (statusFilter === 'low-out' ? st !== 'in' : st === statusFilter);
       return textHit && catHit && unitHit && stHit;
     });
 
@@ -1553,19 +1637,20 @@
     const co = company();
     const filter = document.getElementById('orderStatusFilter').value;
     const search = document.getElementById('orderSearch').value.trim().toLowerCase();
+    const rangeOrders = co.orders.filter(o => inDateRange(o.orderDate));
 
-    const openOrders = co.orders.filter(o => ['Awaiting delivery', 'Confirmed', 'Partially received'].includes(o.status));
+    const openOrders = rangeOrders.filter(o => ['Awaiting delivery', 'Confirmed', 'Partially received'].includes(o.status));
     const openVal = openOrders.reduce((s, o) => s + orderTotal(o), 0);
-    const awaitingCount = co.orders.filter(o => o.status === 'Awaiting delivery' || o.status === 'Partially received').length;
-    const receivedCount = co.orders.filter(o => o.status === 'Received').length;
+    const awaitingCount = rangeOrders.filter(o => o.status === 'Awaiting delivery' || o.status === 'Partially received').length;
+    const receivedCount = rangeOrders.filter(o => o.status === 'Received').length;
 
     document.getElementById('ordersKpis').innerHTML = `
       <article><span class="icon blue">▧</span><div><small>OPEN ORDERS</small><strong>${openOrders.length}</strong><em>${formatRwf(openVal, true)} outstanding</em></div></article>
       <article><span class="icon amber">◷</span><div><small>NEEDS RECEIVING</small><strong>${awaitingCount}</strong><em class="warning">Awaiting or partial</em></div></article>
-      <article><span class="icon green">✓</span><div><small>COMPLETED ORDERS</small><strong>${receivedCount}</strong><em>${co.receipts.length} GRNs logged</em></div></article>
+      <article><span class="icon green">✓</span><div><small>COMPLETED ORDERS</small><strong>${receivedCount}</strong><em>${co.receipts.filter(r => inDateRange(r.receivedDate)).length} GRNs logged</em></div></article>
     `;
 
-    const matches = co.orders.filter(o => {
+    const matches = rangeOrders.filter(o => {
       const statusHit = filter === 'all' || o.status === filter;
       const itemNames = (o.items || []).map(l => `${l.itemName} ${l.itemId}`).join(' ');
       const textHit = !search || `${o.id} ${o.supplier} ${o.status} ${itemNames}`.toLowerCase().includes(search);
@@ -1728,10 +1813,12 @@
               const unitCost = Math.max(0, Number(row.querySelector('[data-po-cost]').value));
               if (inv) items.push({ itemId, itemName: inv.name, qtyOrdered, qtyReceived: 0, unitCost });
             });
+            const poDate = todayIso();
+            ensureDateVisible(poDate);
             co.orders.unshift({
               id: nextPo,
               supplier: String(fd.get('supplier')).trim(),
-              orderDate: todayIso(),
+              orderDate: poDate,
               expectedDate: String(fd.get('expectedDate')),
               status: String(fd.get('status')),
               items
@@ -1822,6 +1909,7 @@
     const co = company();
     const search = document.getElementById('receiptsSearch').value.trim().toLowerCase();
     const matches = co.receipts.filter(r => {
+      if (!inDateRange(r.receivedDate)) return false;
       const itemsText = (r.items || []).map(i => i.itemName).join(' ');
       return !search || `${r.id} ${r.poId} ${r.supplier} ${r.notes || ''} ${itemsText}`.toLowerCase().includes(search);
     });
@@ -1981,12 +2069,14 @@
             const allDone = po.items.every(l => l.qtyReceived >= l.qtyOrdered);
             po.status = allDone ? 'Received' : 'Partially received';
 
+            const grnDate = String(fd.get('receivedDate'));
+            ensureDateVisible(grnDate);
             const grnId = `GRN-${String(co.receipts.length + 1).padStart(4, '0')}`;
             co.receipts.unshift({
               id: grnId,
               poId: po.id,
               supplier: po.supplier,
-              receivedDate: String(fd.get('receivedDate')),
+              receivedDate: grnDate,
               notes: String(fd.get('notes') || '').trim(),
               items: receivedItems
             });
@@ -2061,12 +2151,14 @@
             inv.received += qty;
             if (unitCost > 0) inv.unitPrice = unitCost;
 
+            const grnDate = String(fd.get('receivedDate'));
+            ensureDateVisible(grnDate);
             const grnId = `GRN-${String(co.receipts.length + 1).padStart(4, '0')}`;
             co.receipts.unshift({
               id: grnId,
               poId: 'Direct',
               supplier: String(fd.get('supplier')).trim(),
-              receivedDate: String(fd.get('receivedDate')),
+              receivedDate: grnDate,
               notes: String(fd.get('notes') || '').trim(),
               items: [{ itemId, itemName: inv.name, qty, unitCost }]
             });
@@ -2222,10 +2314,13 @@
               notify(`Only ${avail} ${inv.unit} of ${inv.name} available.`);
               return;
             }
+            const logDate = String(fd.get('date'));
+            if (state.dateRange.from && logDate < state.dateRange.from) state.dateRange.from = logDate;
+            if (state.dateRange.to && logDate > state.dateRange.to) state.dateRange.to = logDate;
             inv.issued += qty;
             co.usageLogs.unshift({
               id: `USG-${Date.now().toString().slice(-4)}`,
-              date: String(fd.get('date')),
+              date: logDate,
               department: String(fd.get('department')),
               itemId: inv.id,
               itemName: inv.name,
@@ -2252,18 +2347,19 @@
     const co = company();
     const filter = document.getElementById('varianceStatusFilter').value;
     const search = document.getElementById('varianceSearch').value.trim().toLowerCase();
+    const rangeVars = co.variances.filter(v => inDateRange(v.date));
 
-    const totalRemoved = co.variances.reduce((s, v) => s + Number(v.qty), 0);
-    const totalVal = co.variances.reduce((s, v) => s + Number(v.qty) * Number(v.unitCost), 0);
-    const openCount = co.variances.filter(v => v.status === 'Open').length;
+    const totalRemoved = rangeVars.reduce((s, v) => s + Number(v.qty), 0);
+    const totalVal = rangeVars.reduce((s, v) => s + Number(v.qty) * Number(v.unitCost), 0);
+    const openCount = rangeVars.filter(v => v.status === 'Open').length;
 
     document.getElementById('varianceKpis').innerHTML = `
-      <article><span class="icon amber">!</span><div><small>UNITS REMOVED</small><strong>${totalRemoved}</strong><em class="warning">Across ${co.variances.length} incident(s)</em></div></article>
+      <article><span class="icon amber">!</span><div><small>UNITS REMOVED</small><strong>${totalRemoved}</strong><em class="warning">Across ${rangeVars.length} incident(s)</em></div></article>
       <article><span class="icon violet">◇</span><div><small>VALUE OF VARIANCE</small><strong>${formatRwf(totalVal, true)}</strong><em>${formatRwf(totalVal)} total</em></div></article>
       <article><span class="icon ${openCount ? 'amber' : 'green'}">◷</span><div><small>OPEN INCIDENTS</small><strong>${openCount}</strong><em>${openCount ? 'Needs review' : 'All resolved'}</em></div></article>
     `;
 
-    const matches = co.variances.filter(v => {
+    const matches = rangeVars.filter(v => {
       const stHit = filter === 'all' || v.status === filter;
       const textHit = !search || `${v.id} ${v.itemName} ${v.reason} ${v.department} ${v.status}`.toLowerCase().includes(search);
       return stHit && textHit;
@@ -2382,11 +2478,13 @@
               notify(`Cannot remove more than ${closingQty(inv)} ${inv.unit}.`);
               return;
             }
+            const varDate = String(fd.get('date'));
+            ensureDateVisible(varDate);
             inv.variance += qty;
             const id = `VAR-${String(co.variances.length + 1).padStart(3, '0')}`;
             co.variances.unshift({
               id,
-              date: String(fd.get('date')),
+              date: varDate,
               itemId: inv.id,
               itemName: inv.name,
               qty,
@@ -2625,7 +2723,14 @@
           <h2>${esc(title)}</h2>
           <p>Live report generated from ${esc(co.name)} (${allRows.length} items)</p>
         </div>
-        <button type="button" class="secondary" id="exportActiveReportBtn">⇩ Export this report</button>
+        <div class="tool-filters">
+          <div class="date-range" aria-label="Report date range">
+            <label>From<input type="date" class="js-date-from" value="${esc(state.dateRange.from)}" /></label>
+            <label>To<input type="date" class="js-date-to" value="${esc(state.dateRange.to)}" /></label>
+            <button type="button" class="js-apply-range">Apply</button>
+          </div>
+          <button type="button" class="secondary" id="exportActiveReportBtn">⇩ Export this report</button>
+        </div>
       </div>
       <div class="table-wrap">
         <table class="wide-table">
@@ -3306,14 +3411,6 @@
       co.usageLogs.map(u => [u.date, u.department, u.itemName, u.qty, u.qty * u.unitCost, u.notes])
     );
   }
-
-  document.getElementById('globalExport').addEventListener('click', () => {
-    if (activePage === 'orders') exportOrdersCsv();
-    else if (activePage === 'received') exportReceiptsCsv();
-    else if (activePage === 'usage') exportUsageCsv();
-    else if (activePage === 'pivot') document.getElementById('exportPivotBtn').click();
-    else exportInventoryCsv();
-  });
 
   // KEYBOARD SHORTCUTS
   document.addEventListener('keydown', e => {
