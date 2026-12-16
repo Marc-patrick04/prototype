@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'stock_mgmt_prototype_v2';
+  const STORAGE_KEY = 'stock_mgmt_prototype_v3';
 
   const PAGE_NAMES = {
     dashboard: 'Dashboard',
@@ -167,7 +167,8 @@
     return {
       activeCompanyId: 'gorilla-sip',
       activeUserEmail: 'maya@gorillasip.rw',
-      signedIn: true,
+      signedIn: false,
+      companySelected: false,
       dateRange: { from: '2026-05-01', to: '2026-05-31' },
       companies: [
         {
@@ -876,7 +877,8 @@
             </button>`
         )
         .join('') +
-      `<button type="button" class="company-option add-co" data-add-co="true">＋ Add workspace</button>`;
+      `<button type="button" class="company-option add-co" data-open-company-picker="true">⇄ Choose company screen</button>
+       <button type="button" class="company-option add-co" data-add-co="true">＋ Add workspace</button>`;
   }
 
   companyBtn.addEventListener('click', e => {
@@ -889,12 +891,20 @@
     const opt = e.target.closest('[data-switch-co]');
     if (opt) {
       state.activeCompanyId = opt.dataset.switchCo;
+      state.companySelected = true;
       state.activeUserEmail = company().users[0]?.email || state.activeUserEmail;
       Object.values(paginationState).forEach(p => (p.page = 1));
       saveState();
       companyDropdown.classList.remove('open');
       renderAll();
       notify(`Switched workspace to ${company().name}`);
+      return;
+    }
+    if (e.target.closest('[data-open-company-picker]')) {
+      companyDropdown.classList.remove('open');
+      state.companySelected = false;
+      saveState();
+      renderAuthOverlay();
       return;
     }
     if (e.target.closest('[data-add-co]')) {
@@ -966,6 +976,7 @@
               ]
             });
             state.activeCompanyId = id;
+            state.companySelected = true;
             saveState();
             closeModal();
             renderAll();
@@ -1023,35 +1034,84 @@
 
   function renderAuthOverlay() {
     const overlay = document.getElementById('authOverlay');
-    overlay.hidden = Boolean(state.signedIn);
+    const stepLogin = document.getElementById('authStepLogin');
+    const stepCompany = document.getElementById('authStepCompany');
+    const isFullyReady = Boolean(state.signedIn && state.companySelected);
+    overlay.hidden = isFullyReady;
+    if (isFullyReady) return;
+
     if (!state.signedIn) {
-      const co = company();
-      document.getElementById('quickUserButtons').innerHTML = co.users
+      stepLogin.hidden = false;
+      stepCompany.hidden = true;
+      const allUsers = [];
+      const seenEmails = new Set();
+      state.companies.forEach(c => {
+        (c.users || []).forEach(u => {
+          if (!seenEmails.has(u.email.toLowerCase())) {
+            seenEmails.add(u.email.toLowerCase());
+            allUsers.push(u);
+          }
+        });
+      });
+      document.getElementById('quickUserButtons').innerHTML = allUsers
         .map(
           u =>
             `<button type="button" class="mini-btn primary-lite" data-quick-login="${esc(u.email)}">${esc(u.name)} (${esc(u.role)})</button>`
         )
+        .join('');
+    } else {
+      stepLogin.hidden = true;
+      stepCompany.hidden = false;
+      const user = currentUser();
+      document.getElementById('authUserChip').textContent = `${user.name} · ${user.role}`;
+      document.getElementById('authCompanyList').innerHTML = state.companies
+        .map((c, idx) => {
+          const val = (c.inventory || []).reduce((s, i) => s + closingQty(i) * Number(i.unitPrice || 0), 0);
+          const openPos = (c.orders || []).filter(o => ['Awaiting delivery', 'Confirmed', 'Partially received'].includes(o.status)).length;
+          const cur = c.currency || 'RWF';
+          const formattedVal = val >= 1000000 ? `${cur} ${(val / 1000000).toFixed(2)}M` : `${cur} ${(val / 1000).toFixed(1)}k`;
+          return `<button type="button" class="company-pick-card" data-pick-company="${esc(c.id)}">
+            <span class="company-pick-num">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="company-pick-info">
+              <strong>${esc(c.name)}</strong>
+              <small>${(c.inventory || []).length} items · ${formattedVal} stock value · ${openPos} open POs</small>
+            </span>
+            <span class="company-pick-arrow" aria-hidden="true">→</span>
+          </button>`;
+        })
         .join('');
     }
   }
 
   document.getElementById('signout').addEventListener('click', () => {
     state.signedIn = false;
+    state.companySelected = false;
     saveState();
     renderAuthOverlay();
     setDrawer(false);
   });
 
+  document.getElementById('backToLoginBtn').addEventListener('click', () => {
+    state.signedIn = false;
+    state.companySelected = false;
+    saveState();
+    renderAuthOverlay();
+  });
+
   document.getElementById('authForm').addEventListener('submit', e => {
     e.preventDefault();
     const email = document.getElementById('authEmail').value.trim().toLowerCase();
-    const match = company().users.find(u => u.email.toLowerCase() === email);
-    state.activeUserEmail = match ? match.email : company().users[0].email;
+    let matchedEmail = null;
+    state.companies.forEach(c => {
+      const m = (c.users || []).find(u => u.email.toLowerCase() === email);
+      if (m && !matchedEmail) matchedEmail = m.email;
+    });
+    state.activeUserEmail = matchedEmail || company().users[0].email;
     state.signedIn = true;
+    state.companySelected = false;
     saveState();
     renderAuthOverlay();
-    renderAll();
-    notify(`Signed in as ${currentUser().name}`);
+    notify(`Welcome, ${currentUser().name}. Choose a company to continue.`);
   });
 
   document.getElementById('quickUserButtons').addEventListener('click', e => {
@@ -1059,11 +1119,25 @@
     if (!btn) return;
     state.activeUserEmail = btn.dataset.quickLogin;
     state.signedIn = true;
+    state.companySelected = false;
     saveState();
     renderAuthOverlay();
-    renderAll();
-    notify(`Signed in as ${currentUser().name}`);
+    notify(`Signed in as ${currentUser().name}. Choose a company.`);
   });
+
+  document.getElementById('authCompanyList').addEventListener('click', e => {
+    const card = e.target.closest('[data-pick-company]');
+    if (!card) return;
+    state.activeCompanyId = card.dataset.pickCompany;
+    state.companySelected = true;
+    Object.values(paginationState).forEach(p => (p.page = 1));
+    saveState();
+    renderAll();
+    openPage('dashboard');
+    notify(`Opened ${company().name} workspace.`);
+  });
+
+  document.getElementById('authCreateCompanyBtn').addEventListener('click', openAddCompanyModal);
 
   document.getElementById('userMenuBtn').addEventListener('click', () => {
     const co = company();
@@ -1122,6 +1196,8 @@
           root.querySelector('[data-close-modal]').onclick = closeModal;
           root.querySelector('#reset5Btn').onclick = () => {
             state = createDefaultState(true);
+            state.signedIn = true;
+            state.companySelected = true;
             Object.values(paginationState).forEach(p => (p.page = 1));
             saveState();
             closeModal();
@@ -1130,6 +1206,8 @@
           };
           root.querySelector('#reset100Btn').onclick = () => {
             state = createDefaultState(false);
+            state.signedIn = true;
+            state.companySelected = true;
             Object.values(paginationState).forEach(p => (p.page = 1));
             saveState();
             closeModal();

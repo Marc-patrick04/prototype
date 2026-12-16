@@ -401,6 +401,7 @@ button {
 .main {
   margin-left: 256px;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -1797,7 +1798,7 @@ select {
   display: grid;
   place-items: center;
   padding: 18px;
-  z-index: 60;
+  z-index: 100;
   overflow-y: auto;
 }
 
@@ -2350,7 +2351,7 @@ select {
   position: fixed;
   right: 24px;
   bottom: 24px;
-  z-index: 90;
+  z-index: 140;
   transform: translateY(20px);
   opacity: 0;
   pointer-events: none;
